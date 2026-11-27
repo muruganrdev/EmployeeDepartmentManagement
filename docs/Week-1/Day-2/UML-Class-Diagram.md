@@ -256,3 +256,18 @@ classDiagram
 
 ### 5. Dependency Inversion (`-->`)
 - `OrderService` depends on the abstraction `IOrderRepository`, injected via its constructor, rather than coupling directly to `InMemoryOrderRepository`.
+
+---
+
+## 4. SOLID Principles in This Project
+
+1. **S — Single Responsibility Principle (SRP):**
+   Each class has one job. For example, `OrderService` handles order business rules, while `InMemoryOrderRepository` handles only storing and retrieving orders.
+2. **O — Open/Closed Principle (OCP):**
+   `Employee` is open for extension (we can add `FullTimeEmployee` or `ContractEmployee` with their own `CalculateGrossPay()` logic) without modifying the base `Employee` class.
+3. **L — Liskov Substitution Principle (LSP):**
+   `EmployeeService` stores both `FullTimeEmployee` and `ContractEmployee` in a `List<Employee>` and calls `CalculateNetPay()` on any `Employee` without breaking behavior.
+4. **I — Interface Segregation Principle (ISP):**
+   Interfaces are small and focused: `IPayrollCalculable` only defines payroll methods, while `IOrderRepository` only defines order storage methods.
+5. **D — Dependency Inversion Principle (DIP):**
+   `OrderService` depends on the `IOrderRepository` interface rather than the concrete `InMemoryOrderRepository` class, and `Program.cs` depends on `IEmployeeService`.

@@ -1,0 +1,2 @@
+Week 1 
+Day 1 : dotnet run --project src/EmployeeDepartmentManagement.App/EmployeeDepartmentManagement.App.csproj
