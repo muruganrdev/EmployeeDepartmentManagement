@@ -2,6 +2,7 @@
 
 ## Persistence & Query Design
 - **`AppDbContext`**: Configures `DepartmentRecord` (1) <-> `EmployeeRecord` (*) with `DeleteBehavior.Restrict`, unique indexes on `Email` and `Department.Code`, and `decimal(18,2)` precision on `BaseSalary`.
+- **Database**: Connected to **SQL Server LocalDB** (`(localdb)\MSSQLLocalDB` → `EmployeeDepartmentManagementDb`) via `Microsoft.EntityFrameworkCore.SqlServer`.
 - **Tracking vs `AsNoTracking()`**: Read-only queries (`GetPagedAsync`, `GetAllAsync`, `EmailExistsAsync`) use `.AsNoTracking()` to avoid change-tracker overhead.
 - **Eager Loading**: `.Include(e => e.Department)` loads related department data in a single SQL `JOIN`, preventing the N+1 problem.
 - **Filtering, Sorting & Pagination**: Executed in SQL via `IQueryable` (`Where`, `OrderBy`, `Skip`, `Take`).
@@ -11,7 +12,7 @@
 dotnet ef migrations add InitialCreate --project src/EmployeeDepartmentManagement.Infrastructure --startup-project src/EmployeeDepartmentManagement.Api
 dotnet ef database update --project src/EmployeeDepartmentManagement.Infrastructure --startup-project src/EmployeeDepartmentManagement.Api
 ```
-*(The API also calls `dbContext.Database.EnsureCreated()` on startup for local SQLite convenience.)*
+*(The API also calls `dbContext.Database.EnsureCreated()` on startup for local SQL Server LocalDB convenience.)*
 
 ## Interview Practice
 1. **EF Core vs Dapper?**

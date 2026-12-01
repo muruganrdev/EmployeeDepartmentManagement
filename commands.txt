@@ -1,2 +1,7 @@
 Week 1 
 Day 1 : dotnet run --project src/EmployeeDepartmentManagement.App/EmployeeDepartmentManagement.App.csproj
+
+Accounts :
+Role	            Username	Password
+Admin (full CRUD)	admin	AdminPassword123!
+Viewer (GET only)	viewer	ViewerPassword123!
